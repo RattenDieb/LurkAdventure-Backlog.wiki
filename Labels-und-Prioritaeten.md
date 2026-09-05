@@ -67,3 +67,17 @@ Tracks pro Issue sollen vermieden werden.
 
 Tracks bilden keine Status- oder Prioritätsstufe ab. Ein Arbeitsstrang kann
 gleichzeitig Backlog-, Ready-, Review- und Done-Issues enthalten.
+
+## Bearbeitermodelle
+
+`model:*` bezeichnet das empfohlene Bearbeitermodell, nicht den Status oder
+eine bereits erfolgte Zuweisung. Bestehende Empfehlungen werden nach Prüfung
+des Issue-Umfangs oder auf ausdrücklichen Nutzerwunsch geändert.
+
+Verfügbare Empfehlungen: `model: gpt-5.6-sol`, `model: gpt-5.6-terra`,
+`model: gpt-5.6-luna`, `model: chatgpt-sol-classic-high` und
+`model: gpt-6-astra`.
+
+Astra wird auf Nutzerwunsch auch für vergleichende Praxistests verschiedener
+Aufgaben eingesetzt. Die Modellwahl ersetzt weder CR/QA noch Nutzerabnahme;
+es werden dadurch keine zusätzlichen parallelen Worker gestartet.
