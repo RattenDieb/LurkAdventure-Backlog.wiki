@@ -8,9 +8,9 @@ die inhaltliche Quelle; Labels beschreiben Typ, Priorität und Bereich.
 1. **Backlog** – erfasst, aktuell nicht zur direkten Bearbeitung vorgesehen
 2. **Ready** – ausreichend klar und als Nächstes bearbeitbar
 3. **In Progress** – wird tatsächlich umgesetzt
-4. **Review** – Umsetzung ist fertig und wartet auf Prüfung
+4. **Review** – technische CR/QA grün, in preview integriert, Nutzerabnahme ausstehend
 5. **Blocked** – ein konkreter Blocker verhindert die Fortsetzung
-6. **Done** – abgeschlossen
+6. **Done** – Nutzerabnahme erfolgt und akzeptierter Commit in main
 
 Neue offene Issues beginnen in **Backlog**. **Ready** bleibt bewusst klein.
 P2/P3 bleiben normalerweise im Backlog. **Blocked** ist kein Ersatz für Later.
