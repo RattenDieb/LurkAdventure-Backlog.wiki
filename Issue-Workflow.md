@@ -25,7 +25,7 @@ nur im Project.
 1. Issue erstellen und triagieren → Backlog
 2. konkret für die nächste Arbeit auswählen → Ready
 3. Umsetzung beginnt → In Progress
-4. Exakter Branch-Commit besteht technische CR/QA und ist in preview integriert → Review
+4. Exakter Branch-Commit besteht technische CR/QA und alle verpflichtenden ausgelagerten Smokes und ist in preview integriert → Review
 5. Nutzerabnahme auf preview; anschließend Promotion des akzeptierten Commits nach main
 6. Erst nach Nutzerabnahme und main-Integration Issue schließen → Done
 
@@ -50,10 +50,26 @@ Empfohlener Ablauf:
 3. Umsetzung auf einem nachvollziehbaren Branch, beispielsweise
    `codex/issue-<nummer>-<kurzname>`.
 4. Ergebnis über Commit oder Pull Request liefern und Tests dort dokumentieren.
-5. Nach grüner technischer CR/QA nach preview integrieren und auf **Review** setzen; erst nach Nutzerabnahme und main-Integration schließen.
+5. Nach grüner technischer CR/QA und allen verpflichtenden ausgelagerten Smokes nach preview integrieren und auf **Review** setzen; erst nach Nutzerabnahme und main-Integration schließen.
 
 So bleiben Aufgabenstatus und Kontext auf GitHub, während ChatGPT/Codex nur den
 für die konkrete Arbeit notwendigen Ausschnitt laden muss.
+
+## Ausgelagerte Smoke-Tests
+
+Nur die zeitintensiven Smoke-Testläufe werden an ein separates Modell
+übergeben. Implementierung, Builds, Unit-Tests und schnelle gezielte Tests,
+technische QA, CR, Korrekturen, Commit und Push bleiben beim
+Implementierungsmodell; dieses darf auch Smoke-Testcode und Fixtures anpassen.
+Die konkrete Übergabe und die tatsächlichen Ergebnisse gehören in dasselbe
+Issue. Fehlgeschlagene Smokes gehen mit Befund zur Korrektur zurück und werden
+am neuen Commit erneut vom separaten Modell ausgeführt.
+
+Maßgeblich für Übergabeinhalt und Merge-Gate ist
+[AGENTS.md, Abschnitt 5](https://github.com/RattenDieb/LurkAdventure/blob/preview/AGENTS.md#5-cr-qa-tests-and-acceptance).
+Vollständige lokale Nutzer-Smokes und fachliche Abnahme dürfen weiterhin nach
+dem Preview-Merge erfolgen. Nicht ausgeführte Tests gelten niemals als
+bestanden; eine automatische Freigabe nach main oder Live entsteht nicht.
 
 ## Frische und wiederaufgenommene Verifikation
 
